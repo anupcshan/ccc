@@ -240,6 +240,14 @@ var modelPricing = map[string]*ModelPricing{
 	},
 	// MiMo pricing: https://platform.xiaomimimo.com/docs/en-US/price/pay-as-you-go
 	// UltraSpeed: https://mimo.mi.com/models/en-US/mimo-v2.5-pro-ultraspeed
+	"mimo-v2.6-flash": {
+		Model:        "mimo-v2.6-flash",
+		Input:        0.14,
+		Cache5mWrite: 0.0,
+		Cache1hWrite: 0.0,
+		CacheRead:    0.0028,
+		Output:       0.28,
+	},
 	"mimo-v2.5-pro-ultraspeed": {
 		Model:        "mimo-v2.5-pro-ultraspeed",
 		Input:        1.305,
@@ -284,6 +292,14 @@ var modelPricing = map[string]*ModelPricing{
 		Output:       0.25,
 	},
 	// GLM pricing: https://docs.z.ai/guides/overview/pricing
+	"glm-5.4": {
+		Model:        "glm-5.4",
+		Input:        1.4,
+		Cache5mWrite: 0.0, // Cached Input Storage: limited-time free
+		Cache1hWrite: 0.0,
+		CacheRead:    0.26,
+		Output:       4.4,
+	},
 	"glm-5.3": {
 		Model:        "glm-5.3",
 		Input:        1.4,
@@ -721,6 +737,9 @@ func GetModelPricing(model string, usage *UsageInfo, timestamp time.Time) *Model
 
 	// Check for MiMo models. UltraSpeed and Pro both contain "mimo-v2.5-pro",
 	// so UltraSpeed must be matched first.
+	if strings.Contains(modelLower, "mimo-v2.6-flash") {
+		return modelPricing["mimo-v2.6-flash"]
+	}
 	if strings.Contains(modelLower, "mimo-v2.5-pro-ultraspeed") {
 		return modelPricing["mimo-v2.5-pro-ultraspeed"]
 	}
@@ -738,6 +757,9 @@ func GetModelPricing(model string, usage *UsageInfo, timestamp time.Time) *Model
 			return modelPricing["glm-5.3-flash-promo"]
 		}
 		return modelPricing["glm-5.3-flash"]
+	}
+	if strings.Contains(modelLower, "glm-5.4") {
+		return modelPricing["glm-5.4"]
 	}
 	if strings.Contains(modelLower, "glm-5.3") {
 		return modelPricing["glm-5.3"]
