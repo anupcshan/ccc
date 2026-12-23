@@ -571,6 +571,22 @@ var modelPricing = map[string]*ModelPricing{
 		CacheRead:    0.20,
 		Output:       15.00,
 	},
+	"gpt-6.3-astra": {
+		Model:        "gpt-6.3-astra",
+		Input:        8.00,
+		Cache5mWrite: 0.0,
+		Cache1hWrite: 0.0,
+		CacheRead:    0.40,
+		Output:       40.00,
+	},
+	"gpt-6.3-astra-longcontext": {
+		Model:        "gpt-6.3-astra-longcontext",
+		Input:        16.00,
+		Cache5mWrite: 0.0,
+		Cache1hWrite: 0.0,
+		CacheRead:    0.80,
+		Output:       60.00,
+	},
 }
 
 // isSonnet4 checks if the model is Sonnet 4 or 4.5
